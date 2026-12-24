@@ -12,7 +12,7 @@ Streamlit application that converts calibration certificates in PDF into Excel a
 ## How it works
 
 1. `extract_text_for_filename` reads a fixed rectangle of the first page and searches for the pattern `C` followed by digits. The result names the output files.
-2. `process_pdf_table` runs Camelot in `stream` mode on each page. The first page uses one table area; the other pages use a second area and fixed column positions. Columns whose first two cells are empty, such as the pass or fail marks, are removed.
+2. `process_pdf_table` runs Camelot in `stream` mode on each page. The first page uses one table area; the other pages use a second area and fixed column positions. Columns other than the second and third whose first two cells are empty, such as the pass or fail marks, are removed.
 3. `save_data_to_excel` writes one worksheet per page, in memory.
 4. `process_workbook_from_stream` converts the workbook to JSON. The first sheet becomes `datasheet_info` (key and value pairs) and the others become `measurements`, a list of records per test group.
 5. The interface offers both files for download and adds the certificate to `certificate_data.json` in the working directory.
@@ -39,9 +39,9 @@ No external service is needed. The repository contains no sample certificate; th
 - All coordinates belong to one certificate template. Another layout requires new areas and columns.
 - Only PDFs with a text layer are supported. There is no optical character recognition.
 - An empty cell inside a row shifts the following values one column to the left in the JSON output.
-- A group that continues on the next page without its title is lost, and a repeated group title replaces the earlier one.
+- A group that continues on the next page without its title is lost. If its first rows contain `N/A` in the pass or fail column, the values of the following groups on that page are shifted. A repeated group title replaces the earlier one.
 - Extraction accuracy has not been measured and there are no automated tests.
-- `certificate_data.json` accumulates customer data and should stay out of version control.
+- `certificate_data.json` accumulates the data of every processed certificate. Git ignores this file.
 
 ## Licence
 
