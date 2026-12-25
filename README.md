@@ -1,6 +1,10 @@
 # PDF Extraction to Structured Data
 
-Streamlit application that converts calibration certificates in PDF into Excel and JSON. The certificates of the target laboratory share a fixed layout: a first page with the data of the instrument and following pages with measurement tables grouped by test. The application reads those tables with Camelot, obtains the certificate number with PyMuPDF and returns one workbook and one JSON document per certificate.
+**From a calibration certificate in PDF to data ready to use.**
+
+A PDF certificate is easy to read, but its measurements are hard to reuse. This project comes from the need to work with those results without copying them by hand. Its main value is to turn each certificate into an Excel workbook and a JSON document that other tools can read.
+
+The application is built with Streamlit. The certificates of the target laboratory share a fixed layout: a first page with the data of the instrument and following pages with measurement tables grouped by test. The application reads those tables with Camelot, obtains the certificate number with PyMuPDF and returns one workbook and one JSON document per certificate.
 
 **Technologies:** Python, Streamlit, Camelot, PyMuPDF, openpyxl.
 
